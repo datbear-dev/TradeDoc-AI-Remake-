@@ -1,0 +1,17 @@
+version: '3.8'
+
+services:
+  tradedoc-ai:
+    build: .
+    container_name: tradedoc-ai-app
+    restart: unless-stopped
+    ports:
+      - "8501:8501"
+    environment:
+      OLLAMA_HOST: ${OLLAMA_HOST:-http://host.docker.internal:11434}
+      OLLAMA_MODEL: ${OLLAMA_MODEL:-qwen2.5:14b}
+      TRADEDOC_DB_PATH: /app/data/tradedoc.sqlite3
+      TRADEDOC_COOKIE_SECURE: ${TRADEDOC_COOKIE_SECURE:-false}
+    volumes:
+      - ./sample_data:/app/sample_data
+      - ./data:/app/data
